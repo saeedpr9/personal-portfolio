@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { withBasePath } from "@/lib/assets";
 import type { GameMediaItem } from "@/data/portfolio";
 
 interface LightboxProps {
@@ -129,7 +130,7 @@ export function Lightbox({
               <AnimatePresence mode="wait">
                 <motion.img
                   key={current.src}
-                  src={current.src}
+                  src={withBasePath(current.src)}
                   alt={current.alt}
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -190,7 +191,7 @@ export function Lightbox({
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={item.src}
+                        src={withBasePath(item.src)}
                         alt={item.alt}
                         className="h-full w-full object-cover"
                       />

@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Expand, Layers, Monitor, Palette, Sparkles } from "lucide-react";
+import { withBasePath } from "@/lib/assets";
 import type { GameWork } from "@/data/portfolio";
 import { Lightbox } from "./Lightbox";
 
@@ -309,7 +310,7 @@ export function GameSection({ game, reverseLayout = false }: GameSectionProps) {
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={art.src}
+                        src={withBasePath(art.src)}
                         alt={art.alt}
                         className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                       />
@@ -353,7 +354,7 @@ export function GameSection({ game, reverseLayout = false }: GameSectionProps) {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={game.keyArt.src}
+                src={withBasePath(game.keyArt.src)}
                 alt={game.keyArt.alt}
                 className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
               />
@@ -416,7 +417,7 @@ export function GameSection({ game, reverseLayout = false }: GameSectionProps) {
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={shot.src}
+                      src={withBasePath(shot.src)}
                       alt={shot.alt}
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
